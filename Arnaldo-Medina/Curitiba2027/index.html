@@ -1,1 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viaje de Aniversario · Curitiba · ALPATUR</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#2C3D49;--terra:#E76F51;--terra-d:#AF5B3D;--txt:#4A4A4A;--gris:#9E9E9E;--card:#F5F3F1;--fondo:#F8F6F2;--ok:#2a7a4b;--no:#c0392b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Jost',sans-serif;color:var(--txt);background:var(--fondo);line-height:1.55;font-size:15px}
+.wrap{max-width:900px;margin:0 auto;background:#fff;box-shadow:0 0 30px rgba(0,0,0,.06)}
+header{background:var(--azul);color:#fff;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{background:#fff;border-radius:10px;padding:6px 10px;display:inline-block}
+.logo img{width:160px;display:block}
+.contacto{text-align:right;font-size:13px;line-height:1.5}
+.contacto b{font-weight:600}
+.franja{height:5px;background:var(--terra-d)}
+.hero{background:linear-gradient(180deg,#34495a,var(--azul));color:#fff;padding:36px 28px 30px;text-align:center}
+.hero .kick{letter-spacing:.25em;font-size:12px;color:#f3c1b3;font-weight:500}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:46px;font-weight:600;margin:6px 0 2px;line-height:1.1}
+.hero .dest{font-family:'Cormorant Garamond',serif;font-size:24px;color:#f3c1b3;font-style:italic}
+.hero .para{margin-top:12px;font-size:16px}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:5px 14px;font-size:13px}
+section{padding:26px 28px 6px}
+h2{font-family:'Cormorant Garamond',serif;color:var(--azul);font-size:28px;font-weight:700;padding-bottom:6px;border-bottom:1px solid #e3ded8;margin-bottom:16px}
+h2::after{content:"";display:block;width:54px;height:3px;background:var(--terra);margin-top:6px}
+.vuelo{background:var(--card);border-radius:10px;padding:14px 18px;margin-bottom:12px;border-left:4px solid var(--terra)}
+.vuelo .tag{font-size:12px;letter-spacing:.12em;color:var(--terra-d);font-weight:600}
+.vuelo .fecha{font-weight:600;color:var(--azul);margin:2px 0 8px}
+.ruta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pto{flex:1;min-width:210px}
+.pto .hora{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:var(--azul);line-height:1}
+.pto .ap{font-size:13px}
+.pto .ap b{color:var(--azul)}
+.dur{text-align:center;font-size:12px;color:var(--gris);min-width:90px}
+.dur span{display:block;color:var(--terra);font-size:18px}
+.nota{font-size:13px;color:var(--gris)}
+.acc{border:1px solid #e3ded8;border-radius:10px;margin-bottom:8px;overflow:hidden}
+.acc-h{width:100%;text-align:left;background:var(--card);border:0;padding:12px 16px;font:500 15px 'Jost',sans-serif;color:var(--azul);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.acc-h .fl{color:var(--terra);transition:transform .2s}
+.acc.open .fl{transform:rotate(180deg)}
+.acc-b{display:none;padding:12px 16px;background:#fff}
+.acc.open .acc-b{display:block}
+.acc-b ul{margin:6px 0 0 18px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{border:1px solid var(--azul);background:#fff;color:var(--azul);padding:8px 14px;border-radius:8px;font:500 14px 'Jost',sans-serif;cursor:pointer}
+.tab.on{background:var(--azul);color:#fff}
+.panel{display:none;background:var(--card);border-radius:12px;padding:18px 20px;margin-bottom:12px}
+.panel.on{display:block}
+.panel h3{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--azul);font-weight:700}
+.panel .sub{color:var(--gris);font-size:13px;margin-bottom:8px}
+.panel .desc{margin:6px 0 12px}
+.precio{display:flex;gap:14px;flex-wrap:wrap}
+.precio div{background:#fff;border-radius:10px;padding:10px 18px;border-top:3px solid var(--terra)}
+.precio small{display:block;color:var(--gris);font-size:12px}
+.precio b{font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--terra);line-height:1.1}
+.cols{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.col{flex:1;min-width:260px;background:var(--card);border-radius:10px;padding:14px 18px}
+.col h3{font-family:'Cormorant Garamond',serif;font-size:21px;margin-bottom:6px}
+.col ul{list-style:none}
+.col li{padding:3px 0 3px 22px;position:relative;font-size:14px}
+.col.si h3{color:var(--ok)}.col.si li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:700}
+.col.no h3{color:var(--no)}.col.no li::before{content:"✕";position:absolute;left:0;color:var(--no);font-weight:700}
+.obs{background:var(--card);border-radius:10px;padding:14px 20px;margin-bottom:20px}
+.obs li{margin:4px 0 4px 18px;font-size:14px}
+footer{background:var(--azul);color:#fff;text-align:center;padding:14px 20px;font-size:13px;margin-top:18px}
+footer b{font-weight:600}
+@media(max-width:600px){.hero h1{font-size:36px}section{padding:22px 16px 4px}header{padding:12px 16px}.contacto{text-align:left}}
+@page{size:A4;margin:12mm}
+@media print{body{background:#fff}.wrap{box-shadow:none;max-width:none}.tabs{display:none}.panel{display:block!important;page-break-inside:avoid}.acc-b{display:block!important}.acc .fl{display:none}.acc,.vuelo,.col{page-break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="wrap">
 
+<header>
+  <div class="logo"><img alt="ALPATUR viajes" src="data:image/jpeg;base64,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"></div>
+  <div class="contacto"><b>Arlene Villasanti</b><br>ventas@alpaturviajes.com<br>+595 981 442 282</div>
+</header>
+<div class="franja"></div>
+
+<div class="hero">
+  <div class="kick">PROPUESTA DE VIAJE · 2027</div>
+  <h1>Viaje de Aniversario</h1>
+  <div class="dest">Curitiba, Paraná · Brasil</div>
+  <div class="para">Para: <b>Arnaldo Medina y Diego</b></div>
+  <div class="chips">
+    <span class="chip">👥 2 adultos</span>
+    <span class="chip">🌙 8 noches · 9 días</span>
+    <span class="chip">✈️ LATAM</span>
+    <span class="chip">📅 11 al 19 de julio de 2027</span>
+    <span class="chip">🏨 4 opciones de hotel</span>
+  </div>
+</div>
+
+<section>
+  <h2>✈️ Vuelos directos LATAM</h2>
+  <div class="vuelo">
+    <div class="tag">IDA · VUELO LA 3482</div>
+    <div class="fecha">Domingo 11 de julio de 2027</div>
+    <div class="ruta">
+      <div class="pto"><div class="hora">13:05</div><div class="ap"><b>IGU</b> · Aeroporto Internacional de Foz do Iguaçu<br>Foz do Iguaçu</div></div>
+      <div class="dur"><span>✈️</span>1h 10min<br>directo</div>
+      <div class="pto"><div class="hora">14:15</div><div class="ap"><b>CWB</b> · Aeroporto Internacional Afonso Pena<br>Curitiba</div></div>
+    </div>
+  </div>
+  <div class="vuelo">
+    <div class="tag">VUELTA · VUELO LA 4751</div>
+    <div class="fecha">Lunes 19 de julio de 2027</div>
+    <div class="ruta">
+      <div class="pto"><div class="hora">15:30</div><div class="ap"><b>CWB</b> · Aeroporto Internacional Afonso Pena<br>Curitiba</div></div>
+      <div class="dur"><span>✈️</span>1h 15min<br>directo</div>
+      <div class="pto"><div class="hora">16:45</div><div class="ap"><b>IGU</b> · Aeroporto Internacional de Foz do Iguaçu<br>Foz do Iguaçu</div></div>
+    </div>
+  </div>
+  <p class="nota">🧳 Equipaje por pasajero: 1 maleta despachada + 🎒 mochila / equipaje de mano.</p>
+</section>
+
+<section>
+  <h2>📅 Itinerario día por día</h2>
+
+  <div class="acc open"><button class="acc-h" onclick="tg(this)"><span>Dom 11/07 · Llegada a Curitiba</span><span class="fl">▾</span></button>
+    <div class="acc-b">🚐 Vuelo directo IGU – CWB (llegada 14:15) y traslado privado aeropuerto – hotel. Resto del día libre.</div></div>
+
+  <div class="acc"><button class="acc-h" onclick="tg(this)"><span>Lun 12/07 · City Tour 1: Clásicos y Cultura</span><span class="fl">▾</span></button>
+    <div class="acc-b"><ul><li>Jardín Botánico</li><li>Mercado Municipal</li><li>Museu Oscar Niemeyer (MON)</li><li>Bosque do Papa</li></ul></div></div>
+
+  <div class="acc"><button class="acc-h" onclick="tg(this)"><span>Mar 13/07 · City Tour 2: Parques y Miradores</span><span class="fl">▾</span></button>
+    <div class="acc-b"><ul><li>Ópera de Arame</li><li>Parque Tanguá</li><li>Bosque Alemão</li><li>Torre Panorâmica (al atardecer)</li><li>Parque Barigui</li></ul></div></div>
+
+  <div class="acc"><button class="acc-h" onclick="tg(this)"><span>Mié 14/07 · Día de su aniversario</span><span class="fl">▾</span></button>
+    <div class="acc-b">Día libre para descansar y disfrutar la ciudad.<br><br>🍷 <b>Cena de aniversario en Santa Felicidade</b>, el barrio gastronómico italiano de Curitiba, en <b>Famiglia Fadanelli</b>: trattoria clásica e íntima, con cava climatizada de vinos. ALPATUR gestiona la reserva de mesa.</div></div>
+
+  <div class="acc"><button class="acc-h" onclick="tg(this)"><span>Jue 15/07 · Excursión a Morretes y Antonina</span><span class="fl">▾</span></button>
+    <div class="acc-b"><ul><li>Salida a las 07:00 h</li><li>🚆 Ida en tren panorámico por la Serra do Mar</li><li>🚐 Regreso en van por la Estrada da Graciosa</li><li>Día completo</li></ul></div></div>
+
+  <div class="acc"><button class="acc-h" onclick="tg(this)"><span>Vie 16 – Dom 18/07 · Días libres</span><span class="fl">▾</span></button>
+    <div class="acc-b">Opcionales sugeridos (no incluidos):<ul><li>Rota do Vinho, en São José dos Pinhais</li><li>Excursión a Vila Velha y Buraco do Padre</li><li>Paseo dominical por la Feria de Largo da Ordem</li></ul></div></div>
+
+  <div class="acc"><button class="acc-h" onclick="tg(this)"><span>Lun 19/07 · Regreso</span><span class="fl">▾</span></button>
+    <div class="acc-b">🚐 Traslado privado hotel – aeropuerto y vuelo directo CWB – IGU (salida 15:30, llegada 16:45).</div></div>
+</section>
+
+<section>
+  <h2>🚌 City Tour opcional: elija su modalidad</h2>
+  <div class="acc open"><button class="acc-h" onclick="tg(this)"><span>Opción A · Bus panorámico oficial Linha Turismo</span><span class="fl">▾</span></button>
+    <div class="acc-b">Cartão Turismo: R$ 50,00 por persona, con embarques ilimitados en todos los atractivos del recorrido durante 24 horas desde el primer embarque. Cubre los 9 puntos de interés de los dos recorridos.</div></div>
+  <div class="acc"><button class="acc-h" onclick="tg(this)"><span>Opción B · Vehículo privado</span><span class="fl">▾</span></button>
+    <div class="acc-b">Recorrido privado por los mismos puntos, a su ritmo. Duración aproximada: 4 horas, disponible en horario diurno y nocturno. USD 130 por vehículo, hasta 4 personas.</div></div>
+  <p class="nota">El City Tour es opcional y no está incluido en los precios del paquete. Comuníquenos su preferencia.</p>
+</section>
+
+<section>
+  <h2>🏨 Elija su hotel</h2>
+  <p class="nota" style="margin-bottom:10px">8 noches con desayuno · Precio final por pareja (2 adultos), con asistencia al viajero y traslado a Foz incluidos. Ordenados de menor a mayor precio.</p>
+  <div class="tabs">
+    <button class="tab on" onclick="st(0)">Johnscher</button>
+    <button class="tab" onclick="st(1)">Slaviero</button>
+    <button class="tab" onclick="st(2)">Bristol Batel</button>
+    <button class="tab" onclick="st(3)">Intercity Batel</button>
+  </div>
+
+  <div class="panel on">
+    <h3>Johnscher by San Juan ★★★★</h3>
+    <div class="sub">Boutique · Centro Histórico</div>
+    <div class="desc">🛏️ Habitación Luxury Couple · 🍳 Desayuno incluido<br>Estilo clásico y romántico en el Centro Histórico, muy cerca de la estación del tren a Morretes.</div>
+    <div class="precio"><div><small>Por pareja</small><b>USD 1.915</b></div><div><small>Por persona</small><b>USD 960</b></div></div>
+  </div>
+  <div class="panel">
+    <h3>Slaviero Hotel Curitiba Centro ★★★★</h3>
+    <div class="sub">Centro</div>
+    <div class="desc">🛏️ Habitación Duplo de Luxo · 🍳 Desayuno incluido</div>
+    <div class="precio"><div><small>Por pareja</small><b>USD 1.930</b></div><div><small>Por persona</small><b>USD 965</b></div></div>
+  </div>
+  <div class="panel">
+    <h3>Bristol Brasil 500 Curitiba Batel ★★★★</h3>
+    <div class="sub">Barrio Batel</div>
+    <div class="desc">🛏️ Habitación Luxo Casal · 🍳 Desayuno incluido</div>
+    <div class="precio"><div><small>Por pareja</small><b>USD 2.105</b></div><div><small>Por persona</small><b>USD 1.055</b></div></div>
+  </div>
+  <div class="panel">
+    <h3>Intercity Curitiba Batel ★★★★</h3>
+    <div class="sub">Barrio Batel · zona gastronómica</div>
+    <div class="desc">🛏️ Habitación Luxury Double · 🍳 Desayuno incluido<br>Ubicación premium en la zona gastronómica del Batel.</div>
+    <div class="precio"><div><small>Por pareja</small><b>USD 2.120</b></div><div><small>Por persona</small><b>USD 1.060</b></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Incluye / No incluye</h2>
+  <div class="cols">
+    <div class="col si"><h3>Incluye</h3><ul>
+      <li>Pasajes aéreos LATAM IGU – CWB – IGU, con maleta despachada y equipaje de mano</li>
+      <li>8 noches de hotel con desayuno</li>
+      <li>Traslado privado al aeropuerto de Foz do Iguaçu, ida y vuelta</li>
+      <li>Traslados privados aeropuerto – hotel – aeropuerto en Curitiba</li>
+      <li>Excursión a Morretes y Antonina (tren + van)</li>
+      <li>Gestión de reserva de mesa en Famiglia Fadanelli</li>
+      <li>Asistencia al viajero AC35 para los 2 pasajeros</li>
+    </ul></div>
+    <div class="col no"><h3>No incluye</h3><ul>
+      <li>Consumo de la cena de aniversario (a la carta) ni traslado nocturno (a coordinar)</li>
+      <li>City Tour (según modalidad elegida)</li>
+      <li>Excursiones opcionales</li>
+      <li>Almuerzos, cenas y gastos personales</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>Observaciones</h2>
+  <div class="obs"><ul>
+    <li>💳 Condición de pago: USD 850 de entrega por los dos pasajeros (USD 425 por persona) y saldo total 50 días antes de la salida.</li>
+    <li>⚠️ Nada reservado. Tarifas sujetas a disponibilidad.</li>
+    <li>Formas de pago: transferencia, tarjetas de crédito o pago en efectivo.</li>
+    <li>Pago en efectivo en USD: se adiciona 2% + IVA (2,2%) sobre el monto.</li>
+  </ul></div>
+</section>
+
+<section style="padding-top:6px">
+  <h2>¿Listos para elegir?</h2>
+  <p style="margin-bottom:18px">Indíquenos el <b>hotel</b> y la <b>modalidad de City Tour</b> que prefieren y reservamos su Viaje de Aniversario en Curitiba.</p>
+</section>
+
+<footer><b>ALPATUR</b> · Arlene Villasanti · ventas@alpaturviajes.com · +595 981 442 282</footer>
+</div>
+
+<script>
+function tg(b){b.parentNode.classList.toggle('open')}
+function st(i){
+  var t=document.querySelectorAll('.tab'),p=document.querySelectorAll('.panel');
+  for(var k=0;k<t.length;k++){t[k].classList.toggle('on',k===i);p[k].classList.toggle('on',k===i)}
+}
+</script>
+</body>
+</html>
